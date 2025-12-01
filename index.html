@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="./assets/img/correios-logo-top.png"
+      type="image/png"
+    />
+    <title>Correios - Nova Experiência Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/inputmask@5.0.8/dist/inputmask.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "correios-blue": "#00416B",
+              "correios-yellow": "#FFCC00",
+              "success-green": "#16A34A",
+              "error-red": "#DC2626",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .section-hidden {
+        display: none;
+      }
+      .tab-active {
+        color: #00416b;
+        border-bottom: 3px solid #ffcc00;
+        font-weight: 700;
+      }
+      .tab-inactive {
+        color: #6b7280;
+        border-bottom: 3px solid transparent;
+      }
+      .tab-inactive:hover {
+        color: #00416b;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans text-slate-800 flex flex-col min-h-screen">
+    <nav class="bg-correios-blue shadow-lg sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 h-20 flex justify-between items-center"
+      >
+        <div
+          onclick="navegarPara('home')"
+          class="cursor-pointer flex items-center gap-3"
+        >
+          <img
+            src="./assets/img/correios-logo.png"
+            alt="Correios"
+            class="h-12 object-contain rounded px-2 py-1 backdrop-blur-sm"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+          />
+          <span class="text-white font-bold text-2xl tracking-wider hidden"
+            >CORREIOS</span
+          >
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Menu"
+          class="md:hidden text-white text-3xl focus:outline-none"
+        >
+          <i class="ph ph-list"></i>
+        </button>
+
+        <div
+          class="hidden md:flex items-center space-x-6 text-white text-sm font-medium"
+        >
+          <button
+            onclick="navegarPara('home')"
+            class="hover:text-correios-yellow transition"
+          >
+            Rastrear
+          </button>
+          <button
+            onclick="navegarPara('calc')"
+            class="hover:text-correios-yellow transition"
+          >
+            Preços
+          </button>
+          <button
+            onclick="navegarPara('cep')"
+            class="hover:text-correios-yellow transition"
+          >
+            Busca CEP
+          </button>
+          <button
+            onclick="navegarPara('agencias')"
+            class="hover:text-correios-yellow transition"
+          >
+            Agências
+          </button>
+          <button
+            onclick="navegarPara('devolucao')"
+            class="hover:text-correios-yellow transition"
+          >
+            Devolução
+          </button>
+          <div class="h-6 w-px bg-white/20 mx-2"></div>
+          <button
+            onclick="navegarPara('login')"
+            class="flex items-center gap-2 text-correios-yellow font-bold hover:text-white transition"
+          >
+            <i class="ph-bold ph-user-circle text-xl"></i> Entrar
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-blue-900 border-t border-blue-800 shadow-xl absolute w-full left-0 top-20 z-40"
+      >
+        <div
+          class="flex flex-col px-4 py-4 space-y-3 text-white text-base font-medium"
+        >
+          <button
+            onclick="navegarPara('home')"
+            class="text-left hover:text-correios-yellow py-2 border-b border-white/10"
+          >
+            Rastrear
+          </button>
+          <button
+            onclick="navegarPara('calc')"
+            class="text-left hover:text-correios-yellow py-2 border-b border-white/10"
+          >
+            Preços e Prazos
+          </button>
+          <button
+            onclick="navegarPara('cep')"
+            class="text-left hover:text-correios-yellow py-2 border-b border-white/10"
+          >
+            Busca CEP
+          </button>
+          <button
+            onclick="navegarPara('agencias')"
+            class="text-left hover:text-correios-yellow py-2 border-b border-white/10"
+          >
+            Agências
+          </button>
+          <button
+            onclick="navegarPara('devolucao')"
+            class="text-left hover:text-correios-yellow py-2 border-b border-white/10"
+          >
+            Devolução
+          </button>
+          <button
+            onclick="navegarPara('login')"
+            class="flex items-center gap-2 text-correios-yellow font-bold py-2 mt-2 w-full justify-center bg-white/10 rounded-lg"
+          >
+            <i class="ph-bold ph-user-circle text-xl"></i> Entrar / Cadastrar
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow relative bg-gray-50">
+      <div id="section-home" class="fade-in">
+        <header
+          class="bg-white border-b border-gray-200 py-12 px-4 shadow-sm relative overflow-hidden"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-correios-blue to-correios-yellow"
+          ></div>
+          <div class="container mx-auto max-w-2xl text-center">
+            <h1
+              class="text-3xl md:text-5xl font-extrabold text-correios-blue mb-2"
+            >
+              Rastreamento
+            </h1>
+            <p class="text-gray-500 mb-8">
+              Acompanhe seus objetos ou busque por documento.
+            </p>
+            <div
+              class="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-10 relative text-left"
+            >
+              <div class="flex bg-gray-50 border-b border-gray-200">
+                <button
+                  id="tab-codigo"
+                  onclick="mudarModoBusca('codigo')"
+                  class="flex-1 py-4 text-center transition-all tab-active text-sm md:text-base"
+                >
+                  Código de Objeto
+                </button>
+                <button
+                  id="tab-documento"
+                  onclick="mudarModoBusca('documento')"
+                  class="flex-1 py-4 text-center transition-all tab-inactive text-sm md:text-base"
+                >
+                  CPF ou CNPJ
+                </button>
+              </div>
+              <div class="p-2 relative flex items-center bg-white">
+                <div
+                  id="inputIcon"
+                  class="absolute left-4 md:left-6 text-correios-blue text-xl"
+                >
+                  <i class="ph-bold ph-package"></i>
+                </div>
+                <input
+                  type="text"
+                  id="smartInput"
+                  class="block w-full p-4 pl-10 md:pl-12 text-lg md:text-xl text-gray-900 focus:outline-none transition font-mono uppercase"
+                  placeholder="AA123456789BR"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="btnBuscarSmart"
+                  onclick="realizarBusca()"
+                  class="absolute right-2 md:right-3 top-2 md:top-3 bottom-2 md:bottom-3 bg-correios-blue text-white font-medium rounded-lg px-4 md:px-8 hover:bg-blue-800 transition disabled:opacity-50 flex items-center justify-center shadow-md text-sm md:text-base"
+                >
+                  Buscar
+                </button>
+              </div>
+            </div>
+            <div
+              id="feedbackSmart"
+              class="mt-3 text-sm font-medium min-h-[20px] transition-all duration-300 mb-4 text-left pl-2"
+            ></div>
+          </div>
+        </header>
+        <section
+          id="resultSection"
+          class="container mx-auto max-w-2xl py-8 px-4 hidden"
+        ></section>
+        <section id="servicesGrid" class="container mx-auto py-12 px-4">
+          <h2
+            class="text-2xl font-bold text-gray-800 mb-8 border-l-4 border-correios-yellow pl-3"
+          >
+            Acesso Rápido
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div
+              onclick="navegarPara('calc')"
+              class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition hover:-translate-y-1 cursor-pointer group text-center"
+            >
+              <div
+                class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-correios-blue transition"
+              >
+                <i
+                  class="ph-bold ph-calculator text-3xl text-correios-blue group-hover:text-white"
+                ></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800">Preços e Prazos</h3>
+              <p class="text-xs text-gray-500 mt-2">Simular envio</p>
+            </div>
+            <div
+              onclick="navegarPara('cep')"
+              class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition hover:-translate-y-1 cursor-pointer group text-center"
+            >
+              <div
+                class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-correios-blue transition"
+              >
+                <i
+                  class="ph-bold ph-map-pin text-3xl text-correios-blue group-hover:text-white"
+                ></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800">Busca CEP</h3>
+              <p class="text-xs text-gray-500 mt-2">Encontrar endereço</p>
+            </div>
+            <div
+              onclick="navegarPara('agencias')"
+              class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition hover:-translate-y-1 cursor-pointer group text-center"
+            >
+              <div
+                class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-correios-blue transition"
+              >
+                <i
+                  class="ph-bold ph-storefront text-3xl text-correios-blue group-hover:text-white"
+                ></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800">Agências</h3>
+              <p class="text-xs text-gray-500 mt-2">Localizar unidade</p>
+            </div>
+            <div
+              onclick="navegarPara('devolucao')"
+              class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition hover:-translate-y-1 cursor-pointer group text-center"
+            >
+              <div
+                class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-correios-blue transition"
+              >
+                <i
+                  class="ph-bold ph-arrow-u-up-left text-3xl text-correios-blue group-hover:text-white"
+                ></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800">Devolução</h3>
+              <p class="text-xs text-gray-500 mt-2">Logística Reversa</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div
+        id="section-calc"
+        class="section-hidden fade-in container mx-auto max-w-3xl py-12 px-4"
+      >
+        <h2 class="text-3xl font-bold text-correios-blue mb-2">
+          Calculadora de Frete
+        </h2>
+        <div
+          class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 mt-6"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-2"
+                >CEP Origem</label
+              ><input
+                type="text"
+                class="cep-mask w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1"
+                placeholder="00000-000"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-2"
+                >CEP Destino</label
+              ><input
+                type="text"
+                class="cep-mask w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1"
+                placeholder="00000-000"
+              />
+            </div>
+          </div>
+          <button
+            onclick="document.getElementById('resultado-calc').classList.remove('hidden')"
+            class="w-full bg-correios-blue text-white font-bold py-4 rounded-xl hover:bg-blue-800 transition shadow-lg"
+          >
+            Calcular
+          </button>
+          <div
+            id="resultado-calc"
+            class="hidden mt-8 border-t border-gray-100 pt-6 fade-in"
+          >
+            <div
+              class="flex justify-between items-center p-4 border border-gray-200 rounded-lg mb-3 hover:border-correios-yellow transition cursor-pointer"
+            >
+              <div>
+                <div
+                  class="bg-correios-yellow text-correios-blue font-bold text-xs px-2 py-1 rounded w-max mb-1"
+                >
+                  SEDEX
+                </div>
+                <p class="font-bold text-gray-800">1 dia útil</p>
+              </div>
+              <span class="text-xl font-bold text-correios-blue">R$ 42,90</span>
+            </div>
+            <div
+              class="flex justify-between items-center p-4 border border-gray-200 rounded-lg mb-3 hover:border-correios-yellow transition cursor-pointer"
+            >
+              <div>
+                <div
+                  class="bg-gray-200 text-gray-600 font-bold text-xs px-2 py-1 rounded w-max mb-1"
+                >
+                  PAC
+                </div>
+                <p class="font-bold text-gray-800">5 dias úteis</p>
+              </div>
+              <span class="text-xl font-bold text-correios-blue">R$ 24,50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="section-cep"
+        class="section-hidden fade-in container mx-auto max-w-2xl py-12 px-4"
+      >
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-correios-blue">Busca CEP</h2>
+        </div>
+        <div
+          class="bg-white rounded-2xl shadow-lg p-2 flex items-center border border-gray-200"
+        >
+          <input
+            type="text"
+            id="inputCep"
+            class="flex-grow p-4 outline-none text-lg"
+            placeholder="Digite o endereço ou CEP"
+          />
+          <button
+            onclick="document.getElementById('resultado-cep').classList.remove('hidden')"
+            class="bg-correios-blue text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-800 transition"
+          >
+            Buscar
+          </button>
+        </div>
+        <div
+          id="resultado-cep"
+          class="hidden mt-6 bg-white border-l-4 border-correios-yellow shadow-md rounded-r-lg p-6 fade-in"
+        >
+          <h3 class="font-bold text-xl text-gray-800">Avenida Paulista</h3>
+          <p class="text-gray-600">Bela Vista, São Paulo - SP</p>
+          <p class="mt-2 font-mono text-correios-blue font-bold text-2xl">
+            01310-100
+          </p>
+        </div>
+      </div>
+
+      <div
+        id="section-agencias"
+        class="section-hidden fade-in container mx-auto max-w-4xl py-12 px-4"
+      >
+        <h2 class="text-3xl font-bold text-correios-blue mb-6">
+          Nossas Agências
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-4">
+            <div
+              class="bg-white p-4 rounded-lg shadow border-l-4 border-success-green"
+            >
+              <h3 class="font-bold text-gray-800">AC Central</h3>
+              <span
+                class="text-xs bg-green-100 text-green-700 px-2 rounded font-bold"
+                >ABERTA</span
+              >
+              <p class="text-sm text-gray-500 mt-1">Centro • 0.8 km</p>
+            </div>
+            <div
+              class="bg-white p-4 rounded-lg shadow border-l-4 border-gray-300 opacity-75"
+            >
+              <h3 class="font-bold text-gray-800">AGF Sul</h3>
+              <span
+                class="text-xs bg-gray-100 text-gray-700 px-2 rounded font-bold"
+                >FECHADA</span
+              >
+              <p class="text-sm text-gray-500 mt-1">Zona Sul • 4.2 km</p>
+            </div>
+          </div>
+          <div
+            class="md:col-span-2 bg-gray-200 rounded-xl h-64 flex items-center justify-center text-gray-500 font-bold"
+          >
+            <i class="ph-fill ph-map-trifold mr-2"></i> Mapa Simulado
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="section-devolucao"
+        class="section-hidden fade-in container mx-auto max-w-2xl py-12 px-4"
+      >
+        <div class="text-center mb-8">
+          <span
+            class="bg-blue-100 text-correios-blue text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"
+            >Logística Reversa</span
+          >
+          <h2 class="text-3xl font-bold text-correios-blue mt-3">
+            Devolução de Encomenda
+          </h2>
+          <p class="text-gray-500 mt-2">
+            Gere sua etiqueta de postagem usando o código de autorização.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+          <div class="mb-6">
+            <label class="block text-sm font-bold text-gray-700 mb-2"
+              >Código de Autorização (e-ticket)</label
+            >
+            <div class="relative">
+              <div
+                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"
+              >
+                <i class="ph-bold ph-ticket"></i>
+              </div>
+              <input
+                type="text"
+                id="inputAuthCode"
+                class="block w-full pl-10 p-3 border-2 border-gray-200 rounded-lg focus:border-correios-blue focus:outline-none transition uppercase font-mono"
+                placeholder="Ex: 123456789"
+              />
+            </div>
+          </div>
+          <button
+            onclick="gerarEtiquetaDevolucao()"
+            class="w-full bg-correios-blue text-white font-bold py-4 rounded-xl hover:bg-blue-800 transition shadow-lg flex items-center justify-center gap-2"
+          >
+            <i class="ph-bold ph-qr-code"></i> Gerar Etiqueta
+          </button>
+          <div
+            id="resultado-devolucao"
+            class="hidden mt-8 text-center border-t border-gray-100 pt-8 fade-in"
+          >
+            <div class="bg-gray-900 p-4 rounded-xl inline-block mb-4">
+              <i class="ph-fill ph-qr-code text-white text-8xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Pronto!</h3>
+            <p class="text-gray-600 mb-4 max-w-md mx-auto">
+              Apresente este código na agência. Não precisa imprimir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="section-login"
+        class="section-hidden fade-in container mx-auto max-w-md py-12 px-4"
+      >
+        <div class="text-center mb-8">
+          <i class="ph-duotone ph-user-circle text-6xl text-correios-blue"></i>
+          <h2 class="text-3xl font-bold text-correios-blue mt-2">
+            Acesse sua conta
+          </h2>
+          <p class="text-gray-500">
+            Entre para gerenciar suas importações e envios.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >Usuário ou CPF</label
+              >
+              <input
+                type="text"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+                placeholder="Digite seu usuário"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >Senha</label
+              >
+              <input
+                type="password"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+                placeholder="********"
+              />
+            </div>
+            <div class="flex justify-end">
+              <a href="#" class="text-sm text-correios-blue hover:underline"
+                >Esqueci minha senha</a
+              >
+            </div>
+            <button
+              onclick="alert('Login simulado com sucesso!'); navegarPara('home')"
+              class="w-full bg-correios-blue text-white font-bold py-3 rounded-lg hover:bg-blue-800 transition shadow-md"
+            >
+              Entrar
+            </button>
+          </div>
+          <div class="mt-8 text-center border-t border-gray-100 pt-6">
+            <p class="text-sm text-gray-600 mb-3">Ainda não tem conta?</p>
+            <button
+              onclick="navegarPara('cadastro')"
+              class="text-correios-blue font-bold border border-correios-blue px-6 py-2 rounded-lg hover:bg-blue-50 transition w-full"
+            >
+              Cadastrar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="section-cadastro"
+        class="section-hidden fade-in container mx-auto max-w-lg py-12 px-4"
+      >
+        <button
+          onclick="navegarPara('login')"
+          class="flex items-center gap-2 text-correios-blue font-bold mb-6 hover:underline"
+        >
+          <i class="ph-bold ph-arrow-left"></i> Voltar para Login
+        </button>
+        <h2 class="text-3xl font-bold text-correios-blue mb-2">
+          Crie sua conta
+        </h2>
+        <p class="text-gray-500 mb-8">
+          Preencha os dados abaixo para se cadastrar.
+        </p>
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >Nome Completo</label
+              >
+              <input
+                type="text"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >CPF</label
+              >
+              <input
+                type="text"
+                id="inputCpfCadastro"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+                placeholder="000.000.000-00"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1"
+                  >Celular</label
+                >
+                <input
+                  type="text"
+                  id="inputCelular"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+                  placeholder="(00) 00000-0000"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >Senha</label
+              >
+              <input
+                type="password"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1"
+                >Confirmar Senha</label
+              >
+              <input
+                type="password"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:border-correios-blue focus:ring-1 transition"
+              />
+            </div>
+            <div class="pt-4">
+              <button
+                onclick="alert('Cadastro realizado com sucesso!'); navegarPara('login')"
+                class="w-full bg-correios-blue text-white font-bold py-3 rounded-lg hover:bg-blue-800 transition shadow-md"
+              >
+                Criar Conta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-slate-900 text-gray-400 py-10 mt-auto">
+      <div class="container mx-auto px-4 text-center text-xs">
+        © 2025 Correios - Protótipo Educacional
+      </div>
+    </footer>
+
+    <script>
+      // 1. Função Toggle Mobile (Correção)
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+      }
+
+      function navegarPara(tela) {
+        // Esconde todas as seções
+        document
+          .querySelectorAll('[id^="section-"]')
+          .forEach((el) => el.classList.add("section-hidden"));
+
+        // Mostra a selecionada
+        const target = document.getElementById(`section-${tela}`);
+        target.classList.remove("section-hidden");
+        target.classList.remove("fade-in");
+        void target.offsetWidth;
+        target.classList.add("fade-in");
+
+        // Fecha o menu mobile caso esteja aberto
+        const menu = document.getElementById("mobile-menu");
+        if (menu) menu.classList.add("hidden");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // 2. Máscaras
+      Inputmask({ mask: "99999-999" }).mask(
+        document.querySelectorAll(".cep-mask")
+      );
+      const cpfCadastro = document.getElementById("inputCpfCadastro");
+      if (cpfCadastro) Inputmask({ mask: "999.999.999-99" }).mask(cpfCadastro);
+      const celCadastro = document.getElementById("inputCelular");
+      if (celCadastro) Inputmask({ mask: "(99) 99999-9999" }).mask(celCadastro);
+
+      // 3. Lógica de Rastreio
+      const smartInput = document.getElementById("smartInput");
+      const inputIcon = document.getElementById("inputIcon");
+      const feedbackSmart = document.getElementById("feedbackSmart");
+      const resultSection = document.getElementById("resultSection");
+      let modoBusca = "codigo";
+
+      function mudarModoBusca(modo) {
+        modoBusca = modo;
+        smartInput.value = "";
+        feedbackSmart.innerHTML = "";
+        smartInput.classList.remove("border-success-green", "border-error-red");
+        const tabCod = document.getElementById("tab-codigo");
+        const tabDoc = document.getElementById("tab-documento");
+
+        if (modo === "codigo") {
+          tabCod.classList.add("tab-active");
+          tabCod.classList.remove("tab-inactive");
+          tabDoc.classList.remove("tab-active");
+          tabDoc.classList.add("tab-inactive");
+          smartInput.placeholder = "AA123456789BR";
+          inputIcon.innerHTML = '<i class="ph-bold ph-package"></i>';
+          if (smartInput.inputmask) smartInput.inputmask.remove();
+        } else {
+          tabDoc.classList.add("tab-active");
+          tabDoc.classList.remove("tab-inactive");
+          tabCod.classList.remove("tab-active");
+          tabCod.classList.add("tab-inactive");
+          smartInput.placeholder = "000.000.000-00";
+          inputIcon.innerHTML =
+            '<i class="ph-bold ph-identification-card"></i>';
+          Inputmask({
+            mask: ["999.999.999-99", "99.999.999/9999-99"],
+            keepStatic: true,
+          }).mask(smartInput);
+        }
+        smartInput.focus();
+      }
+
+      smartInput.addEventListener("input", (e) => {
+        let valor = smartInput.value.toUpperCase();
+        smartInput.classList.remove("border-error-red", "border-success-green");
+        feedbackSmart.innerHTML = "";
+        const regexRastreio = /^[A-Z]{2}\d{9}[A-Z]{2}$/;
+
+        if (modoBusca === "codigo") {
+          smartInput.value = valor;
+          if (regexRastreio.test(valor)) showValid("Código de Rastreio");
+        } else {
+          if (smartInput.inputmask.isComplete()) showValid("Documento");
+        }
+      });
+
+      function showValid(tipo) {
+        smartInput.classList.add("border-success-green");
+        feedbackSmart.innerHTML = `<span class="text-success-green flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> ${tipo} válido.</span>`;
+      }
+
+      async function realizarBusca() {
+        const valor = smartInput.value;
+        const btn = document.getElementById("btnBuscarSmart");
+
+        if (modoBusca === "codigo" && valor.length < 13) {
+          alert("Digite um código de rastreio completo.");
+          return;
+        }
+        if (modoBusca === "documento" && !smartInput.inputmask.isComplete()) {
+          alert("Digite o documento completo.");
+          return;
+        }
+
+        btn.innerHTML = `<i class="ph ph-spinner animate-spin"></i>`;
+        btn.disabled = true;
+
+        try {
+          await new Promise((r) => setTimeout(r, 800));
+          let dados, mockFile;
+          // ATENÇÃO: Atualize estes caminhos conforme a estrutura de pastas sugerida
+          if (modoBusca === "codigo") mockFile = "./data/tracking.json";
+          else mockFile = "./data/meus-objetos.json";
+
+          const resp = await fetch(mockFile);
+          dados = await resp.json();
+
+          resultSection.innerHTML = "";
+          resultSection.classList.remove("hidden");
+
+          if (modoBusca === "codigo") {
+            const item = dados.find((i) => i.codigo === valor);
+            if (item) renderRastreio(item, resultSection);
+            else renderErro("Código não encontrado.", resultSection);
+          } else {
+            const docLimpo = valor.replace(/\D/g, "");
+            const user = dados.find((u) => u.cpf_cnpj === docLimpo);
+            if (user) renderLista(user, resultSection);
+            else
+              renderErro(
+                "Nenhum objeto encontrado para este documento.",
+                resultSection
+              );
+          }
+        } catch (e) {
+          console.error(e);
+          alert(
+            "Erro ao carregar dados. Verifique o Live Server e o caminho dos JSONs."
+          );
+        } finally {
+          btn.innerHTML = "Buscar";
+          btn.disabled = false;
+        }
+      }
+
+      function renderRastreio(item, container) {
+        let html = item.historico
+          .map(
+            (h, i) => `
+           <div class="relative pl-8 pb-8 border-l-2 ${
+             i === 0 ? "border-correios-blue" : "border-gray-200"
+           } last:border-0">
+              <div class="absolute -left-[9px] top-0 bg-white p-1"><div class="w-4 h-4 rounded-full ${
+                i === 0 ? "bg-correios-blue" : "bg-gray-300"
+              }"></div></div>
+              <span class="text-xs font-bold uppercase text-gray-400">${
+                h.data
+              }</span>
+              <h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="ph ${
+                h.icone
+              } text-lg"></i> ${h.mensagem}</h3>
+              <p class="text-sm text-gray-500">${h.local}</p>
+           </div>`
+          )
+          .join("");
+
+        let statusBg = "bg-blue-100 text-blue-700";
+        if (item.status === "entregue")
+          statusBg = "bg-green-100 text-green-700";
+        if (item.status === "fiscalizacao")
+          statusBg = "bg-orange-100 text-orange-700";
+        if (item.status === "aguardando")
+          statusBg = "bg-yellow-100 text-yellow-800";
+
+        container.innerHTML = `
+          <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 fade-in mb-8">
+              <div class="flex justify-between items-center mb-6 border-b pb-4">
+                  <span class="font-mono font-bold text-xl text-correios-blue">${item.codigo}</span>
+                  <span class="${statusBg} px-3 py-1 rounded-full text-xs font-bold uppercase">${item.status}</span>
+              </div>
+              <div>${html}</div>
+              <button onclick="location.reload()" class="mt-4 text-sm text-gray-500 hover:text-correios-blue flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Nova Busca</button>
+          </div>`;
+      }
+
+      function renderLista(user, container) {
+        let html = user.objetos
+          .map(
+            (obj) => `
+          <div onclick="mudarModoBusca('codigo'); smartInput.value='${obj.codigo}'; realizarBusca()" class="bg-white p-4 rounded-lg shadow-sm border hover:border-correios-blue cursor-pointer flex justify-between items-center mb-3 group">
+              <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-blue-50"><i class="ph-bold ph-package text-correios-blue"></i></div>
+                  <div><h3 class="font-bold text-gray-800">${obj.codigo}</h3><p class="text-xs text-gray-500">${obj.ultimo_evento}</p></div>
+              </div>
+              <i class="ph-bold ph-caret-right text-gray-300 group-hover:text-correios-blue"></i>
+          </div>`
+          )
+          .join("");
+        container.innerHTML = `<h3 class="font-bold text-correios-blue mb-4">Olá, ${user.nome}</h3>${html}`;
+      }
+
+      function renderErro(msg, container) {
+        container.innerHTML = `<div class="text-center py-8 bg-white rounded-xl border"><p class="text-gray-500">${msg}</p></div>`;
+      }
+
+      function gerarEtiquetaDevolucao() {
+        const code = document.getElementById("inputAuthCode").value;
+        if (code.length < 5) {
+          alert("Digite um código válido.");
+          return;
+        }
+        document
+          .getElementById("resultado-devolucao")
+          .classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "cpf_cnpj": "12345678900",
+    "nome": "Pedro Henrique",
+    "objetos": [
+      {
+        "codigo": "SS123456789BR",
+        "status": "entregue",
+        "ultimo_evento": "Objeto entregue ao destinatário",
+        "data": "01/12/2025"
+      },
+      {
+        "codigo": "AA987654321BR",
+        "status": "transito",
+        "ultimo_evento": "Objeto encaminhado para Salvador / BA",
+        "data": "01/12/2025"
+      },
+      {
+        "codigo": "TX123456789BR",
+        "status": "fiscalizacao",
+        "ultimo_evento": "Objeto em fiscalização aduaneira",
+        "data": "02/12/2025"
+      },
+      {
+        "codigo": "RT123456789BR",
+        "status": "aguardando",
+        "ultimo_evento": "Aguardando retirada em Agência",
+        "data": "02/12/2025"
+      }
+    ]
+  },
+  {
+    "cpf_cnpj": "98765432100",
+    "nome": "Usuário Teste 2",
+    "objetos": [
+      {
+        "codigo": "AA987654321BR",
+        "status": "transito",
+        "ultimo_evento": "Objeto postado",
+        "data": "30/11/2025"
+      }
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "codigo": "SS123456789BR",
+    "status": "entregue",
+    "historico": [
+      {
+        "data": "01/12/2025 14:30",
+        "local": "Brasília / DF",
+        "mensagem": "Objeto entregue ao destinatário",
+        "icone": "ph-package"
+      },
+      {
+        "data": "01/12/2025 09:15",
+        "local": "Brasília / DF",
+        "mensagem": "Objeto saiu para entrega ao destinatário",
+        "icone": "ph-truck"
+      },
+      {
+        "data": "30/11/2025 14:00",
+        "local": "Brasília / DF",
+        "mensagem": "Objeto chegou à unidade de distribuição",
+        "icone": "ph-map-pin"
+      },
+      {
+        "data": "29/11/2025 10:00",
+        "local": "Curitiba / PR",
+        "mensagem": "Objeto encaminhado para Unidade de Tratamento em Brasília / DF",
+        "icone": "ph-airplane-tilt"
+      },
+      {
+        "data": "28/11/2025 16:20",
+        "local": "Curitiba / PR",
+        "mensagem": "Fiscalização aduaneira finalizada",
+        "icone": "ph-check-circle"
+      }
+    ]
+  },
+  {
+    "codigo": "AA987654321BR",
+    "status": "transito",
+    "historico": [
+      {
+        "data": "02/12/2025 08:30",
+        "local": "Salvador / BA",
+        "mensagem": "Objeto chegou à unidade de tratamento",
+        "icone": "ph-map-pin"
+      },
+      {
+        "data": "01/12/2025 08:00",
+        "local": "São Paulo / SP",
+        "mensagem": "Objeto encaminhado para Unidade de Tratamento em Salvador / BA",
+        "icone": "ph-truck"
+      },
+      {
+        "data": "30/11/2025 15:20",
+        "local": "Agência dos Correios / SP",
+        "mensagem": "Objeto postado após o horário limite da agência",
+        "icone": "ph-dropbox-logo"
+      }
+    ]
+  },
+  {
+    "codigo": "TX123456789BR",
+    "status": "fiscalizacao",
+    "historico": [
+      {
+        "data": "02/12/2025 10:00",
+        "local": "Curitiba / PR",
+        "mensagem": "Objeto em fiscalização aduaneira",
+        "icone": "ph-magnifying-glass"
+      },
+      {
+        "data": "28/11/2025 07:30",
+        "local": "Unidade de Logística Integrada / BR",
+        "mensagem": "Objeto recebido pelos Correios do Brasil",
+        "icone": "ph-airplane-landing"
+      },
+      {
+        "data": "25/11/2025 11:00",
+        "local": "China / CN",
+        "mensagem": "Objeto postado",
+        "icone": "ph-package"
+      }
+    ]
+  },
+  {
+    "codigo": "RT123456789BR",
+    "status": "aguardando",
+    "historico": [
+      {
+        "data": "02/12/2025 11:00",
+        "local": "AC Central / RJ",
+        "mensagem": "Objeto aguardando retirada no endereço indicado",
+        "icone": "ph-storefront"
+      },
+      {
+        "data": "02/12/2025 09:30",
+        "local": "AC Central / RJ",
+        "mensagem": "Para retirar o objeto, apresente documento com foto",
+        "icone": "ph-info"
+      },
+      {
+        "data": "02/12/2025 08:00",
+        "local": "Rio de Janeiro / RJ",
+        "mensagem": "Tentativa de entrega não efetuada - Carteiro não atendido",
+        "icone": "ph-prohibit"
+      }
+    ]
+  },
+  {
+    "codigo": "DV987654321BR",
+    "status": "devolvido",
+    "historico": [
+      {
+        "data": "03/12/2025 14:00",
+        "local": "São Paulo / SP",
+        "mensagem": "Objeto devolvido ao remetente",
+        "icone": "ph-arrow-u-up-left"
+      },
+      {
+        "data": "02/12/2025 10:00",
+        "local": "São Paulo / SP",
+        "mensagem": "Endereço incorreto - Objeto em processo de devolução",
+        "icone": "ph-warning"
+      }
+    ]
+  }
+]
